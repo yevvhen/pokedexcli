@@ -14,7 +14,9 @@ type cliCommand struct {
 }
 
 type config struct {
-	commandRegistry map[string]cliCommand
+	commandRegistry   map[string]cliCommand
+	nextLocationAreas string
+	prevLocationAreas string
 }
 
 func startRepl(cfg *config) {
