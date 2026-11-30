@@ -4,15 +4,17 @@ import (
 	"fmt"
 )
 
-func commandHelp() error {
-	commandRegistry := getCommandRegistry()
-	if commandRegistry == nil {
+func commandHelp(cfg *config) error {
+	if cfg == nil {
+		return fmt.Errorf("config is empty")
+	}
+	if cfg.commandRegistry == nil {
 		return fmt.Errorf("commandRegistry is empty")
 	}
 	fmt.Println("Welcome to the Pokedex!")
 
 	fmt.Println("Usage:\n")
-	for command, spec := range commandRegistry {
+	for command, spec := range cfg.commandRegistry {
 		fmt.Printf("%s: %s\n", command, spec.description)
 	}
 	return nil
