@@ -7,8 +7,15 @@ import (
 	"strings"
 )
 
+type cliCommand struct {
+	name        string
+	description string
+	callback    func() error
+}
+
 func startRepl() {
 	scanner := bufio.NewScanner(os.Stdin)
+	commandRegistry := getCommandRegistry()
 
 	for {
 		fmt.Print("Pokedex > ")
@@ -29,7 +36,31 @@ func startRepl() {
 		if len(inputs) == 0 {
 			continue
 		}
-		fmt.Printf("Your command was: %s\n", inputs[0])
+
+		command, ok := commandRegistry[inputs[0]]
+		if !ok {
+			fmt.Println("Unknown command")
+			continue
+		}
+
+		if err := command.callback(); err != nil {
+			fmt.Printf("error: %v\n", err)
+		}
+	}
+}
+
+func getCommandRegistry() map[string]cliCommand {
+	return map[string]cliCommand{
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+		"help": {
+			name:        "help",
+			description: "Displays a help message",
+			callback:    commandHelp,
+		},
 	}
 }
 
