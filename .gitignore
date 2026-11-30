@@ -35,3 +35,6 @@ go.work.sum
 
 # Default binary file
 pokedexcli
+
+# Log outputs
+*.log
