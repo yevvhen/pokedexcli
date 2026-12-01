@@ -13,7 +13,7 @@ func commandHelp(cfg *config) error {
 	}
 	fmt.Println("Welcome to the Pokedex!")
 
-	fmt.Println("Usage:\n")
+	fmt.Print("Usage:\n\n")
 	for command, spec := range cfg.commandRegistry {
 		fmt.Printf("%s: %s\n", command, spec.description)
 	}
