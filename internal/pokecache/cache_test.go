@@ -2,6 +2,7 @@ package pokecache
 
 import (
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 )
@@ -51,7 +52,7 @@ func TestAddThenGet(t *testing.T) {
 
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			cache := NewCache()
+			cache := NewCache(time.Second * 5)
 			for _, e := range c.adds {
 				cache.Add(e.key, e.val)
 			}
@@ -66,6 +67,51 @@ func TestAddThenGet(t *testing.T) {
 			diff = cmp.Diff(cacheValue, expectedCacheValue)
 			if diff != "" {
 				t.Error(diff)
+			}
+		})
+	}
+}
+
+func TestAddThenCache(t *testing.T) {
+	cases := []struct {
+		name    string
+		adds    []entry
+		timeout time.Duration
+	}{
+		{
+			name:    "Check cached Add then Get",
+			adds:    []entry{{key: "status", val: []byte("succeeded")}},
+			timeout: time.Millisecond * 5,
+		},
+	}
+
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			cache := NewCache(c.timeout)
+			for _, e := range c.adds {
+				cache.Add(e.key, e.val)
+
+				cacheValue, found := cache.Get(e.key)
+				diff := cmp.Diff(found, true)
+				if diff != "" {
+					t.Errorf("%s: found = %v, want %v", e.key, found, false)
+				}
+				diff = cmp.Diff(cacheValue, e.val)
+				if diff != "" {
+					t.Error(diff)
+				}
+
+				time.Sleep(c.timeout * 2)
+
+				cacheValue, found = cache.Get(e.key)
+				diff = cmp.Diff(found, false)
+				if diff != "" {
+					t.Errorf("%s: found = %v, want %v", e.key, found, false)
+				}
+				diff = cmp.Diff(cacheValue, []byte(nil))
+				if diff != "" {
+					t.Error(diff)
+				}
 			}
 		})
 	}
