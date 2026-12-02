@@ -2,8 +2,6 @@ package main
 
 import (
 	"fmt"
-
-	"github.com/yevvhen/pokedexcli/internal/pokeapi"
 )
 
 func commandMap(cfg *config) error {
@@ -12,7 +10,7 @@ func commandMap(cfg *config) error {
 	}
 
 	endpoint := cfg.nextLocationAreas
-	locationAreas, err := pokeapi.FetchLocationAreas(endpoint)
+	locationAreas, err := cfg.client.FetchLocationAreas(endpoint)
 	if err != nil {
 		return err
 	}

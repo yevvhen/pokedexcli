@@ -2,8 +2,6 @@ package main
 
 import (
 	"fmt"
-
-	"github.com/yevvhen/pokedexcli/internal/pokeapi"
 )
 
 func commandMapb(cfg *config) error {
@@ -16,7 +14,7 @@ func commandMapb(cfg *config) error {
 		fmt.Println("you're on the first page")
 		return nil
 	}
-	locationAreas, err := pokeapi.FetchLocationAreas(endpoint)
+	locationAreas, err := cfg.client.FetchLocationAreas(endpoint)
 	if err != nil {
 		return err
 	}

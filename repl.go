@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/yevvhen/pokedexcli/internal/pokeapi"
 )
 
 type cliCommand struct {
@@ -15,6 +17,7 @@ type cliCommand struct {
 
 type config struct {
 	commandRegistry   map[string]cliCommand
+	client            pokeapi.Client
 	nextLocationAreas string
 	prevLocationAreas string
 }

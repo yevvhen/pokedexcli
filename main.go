@@ -1,5 +1,11 @@
 package main
 
+import (
+	"time"
+
+	"github.com/yevvhen/pokedexcli/internal/pokeapi"
+)
+
 func main() {
 	cfg := config{
 		commandRegistry: map[string]cliCommand{
@@ -24,7 +30,8 @@ func main() {
 				callback:    commandMapb,
 			},
 		},
-		nextLocationAreas: "https://pokeapi.co/api/v2/location-area/",
+		client:            *pokeapi.NewClient(time.Minute * 5),
+		nextLocationAreas: "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20",
 	}
 	startRepl(&cfg)
 }
