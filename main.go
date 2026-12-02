@@ -29,6 +29,11 @@ func main() {
 				description: "Displays the names of 20 previous location areas",
 				callback:    commandMapb,
 			},
+			"explore": {
+				name:        "explore",
+				description: "Displays the names of Pokemons within specified location area",
+				callback:    commandExplore,
+			},
 		},
 		client:            *pokeapi.NewClient(time.Minute * 5),
 		nextLocationAreas: "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20",

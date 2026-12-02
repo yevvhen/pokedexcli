@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandHelp(cfg *config) error {
+func commandHelp(cfg *config, _ ...string) error {
 	if cfg == nil {
 		return fmt.Errorf("config is empty")
 	}

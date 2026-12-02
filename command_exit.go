@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func commandExit(cfg *config) error {
+func commandExit(cfg *config, _ ...string) error {
 	if cfg == nil {
 		return fmt.Errorf("config is empty")
 	}

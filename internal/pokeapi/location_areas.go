@@ -7,16 +7,16 @@ import (
 	"net/http"
 )
 
-type locationArea struct {
+type locationAreaShorten struct {
 	Name string `json:"name"`
 	Url  string `json:"url"`
 }
 
 type locationAreas struct {
-	Count    int            `json:"count"`
-	Next     string         `json:"next"`
-	Previous string         `json:"previous"`
-	Results  []locationArea `json:"results"`
+	Count    int                   `json:"count"`
+	Next     string                `json:"next"`
+	Previous string                `json:"previous"`
+	Results  []locationAreaShorten `json:"results"`
 }
 
 func (c *Client) FetchLocationAreas(endpoint string) (locationAreas, error) {
