@@ -27,28 +27,28 @@ func (c *Client) FetchPokemonsWithinLocationArea(endpoint string) (locationArea,
 	if !ok {
 		req, err := http.NewRequest("GET", endpoint, nil)
 		if err != nil {
-			return locationArea{}, fmt.Errorf("error creating commandExplore request: %v", err)
+			return locationArea{}, fmt.Errorf("error creating FetchPokemonsWithinLocationArea request: %v", err)
 		}
 
 		res, err := c.httpClient.Do(req)
 		if err != nil {
-			return locationArea{}, fmt.Errorf("error making commandExplore request: %v", err)
+			return locationArea{}, fmt.Errorf("error making FetchPokemonsWithinLocationArea request: %v", err)
 		}
 		defer res.Body.Close()
 
 		if res.StatusCode > 299 {
-			return locationArea{}, fmt.Errorf("error statusCode of commandExplore request: %v", err)
+			return locationArea{}, fmt.Errorf("error statusCode of FetchPokemonsWithinLocationArea request: %v", err)
 		}
 
 		data, err = io.ReadAll(res.Body)
 		if err != nil {
-			return locationArea{}, fmt.Errorf("error reading commandExplore request: %v", err)
+			return locationArea{}, fmt.Errorf("error reading FetchPokemonsWithinLocationArea request: %v", err)
 		}
 	}
 
 	var locationArea locationArea
 	if err := json.Unmarshal(data, &locationArea); err != nil {
-		return locationArea, fmt.Errorf("error decoding commandExplore request: %v", err)
+		return locationArea, fmt.Errorf("error decoding FetchPokemonsWithinLocationArea request: %v", err)
 	}
 
 	if !ok {

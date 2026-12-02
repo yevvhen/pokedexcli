@@ -34,9 +34,15 @@ func main() {
 				description: "Displays the names of Pokemons within specified location area",
 				callback:    commandExplore,
 			},
+			"catch": {
+				name:        "catch",
+				description: "Throwing a Pokeball at pokemon",
+				callback:    commandCatch,
+			},
 		},
 		client:            *pokeapi.NewClient(time.Minute * 5),
 		nextLocationAreas: "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20",
+		pokedex:           make(map[string]pokeapi.Pokemon),
 	}
 	startRepl(&cfg)
 }

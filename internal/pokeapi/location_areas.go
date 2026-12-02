@@ -24,28 +24,28 @@ func (c *Client) FetchLocationAreas(endpoint string) (locationAreas, error) {
 	if !ok {
 		req, err := http.NewRequest("GET", endpoint, nil)
 		if err != nil {
-			return locationAreas{}, fmt.Errorf("error creating commandMap request: %v", err)
+			return locationAreas{}, fmt.Errorf("error creating FetchLocationAreas request: %v", err)
 		}
 
 		res, err := c.httpClient.Do(req)
 		if err != nil {
-			return locationAreas{}, fmt.Errorf("error making commandMap request: %v", err)
+			return locationAreas{}, fmt.Errorf("error making FetchLocationAreas request: %v", err)
 		}
 		defer res.Body.Close()
 
 		if res.StatusCode > 299 {
-			return locationAreas{}, fmt.Errorf("error statusCode of commandMap request: %v", err)
+			return locationAreas{}, fmt.Errorf("error statusCode of FetchLocationAreas request: %v", err)
 		}
 
 		data, err = io.ReadAll(res.Body)
 		if err != nil {
-			return locationAreas{}, fmt.Errorf("error reading commandMap request: %v", err)
+			return locationAreas{}, fmt.Errorf("error reading FetchLocationAreas request: %v", err)
 		}
 	}
 
 	var locationAreas locationAreas
 	if err := json.Unmarshal(data, &locationAreas); err != nil {
-		return locationAreas, fmt.Errorf("error decoding commandMap request: %v", err)
+		return locationAreas, fmt.Errorf("error decoding FetchLocationAreas request: %v", err)
 	}
 
 	if !ok {

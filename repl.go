@@ -20,6 +20,7 @@ type config struct {
 	client            pokeapi.Client
 	nextLocationAreas string
 	prevLocationAreas string
+	pokedex           map[string]pokeapi.Pokemon
 }
 
 func startRepl(cfg *config) {
