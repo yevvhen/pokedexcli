@@ -23,6 +23,7 @@ func commandCatch(cfg *config, args ...string) error {
 	fmt.Printf("Throwing a Pokeball at %s...\n", pokemon.Name)
 	if rand.Float64() < catchRate {
 		fmt.Printf("%s was caught!\n", pokemon.Name)
+		fmt.Print("You may now inspect it with the inspect command.\n")
 		cfg.pokedex[pokemon.Name] = pokemon
 	} else {
 		fmt.Printf("%s escaped!\n", pokemon.Name)
