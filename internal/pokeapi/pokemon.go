@@ -7,10 +7,31 @@ import (
 	"net/http"
 )
 
+type pokemonStatStats struct {
+	Name string `json:"name"`
+}
+
+type pokemonStat struct {
+	Stat     pokemonStatStats `json:"stat"`
+	BaseStat int              `json:"base_stat"`
+}
+
+type pokemonTypesType struct {
+	Name string `json:"name"`
+}
+
+type pokemonTypes struct {
+	Type pokemonTypesType `json:"type"`
+}
+
 type Pokemon struct {
-	Id             int    `json:"id"`
-	Name           string `json:"name"`
-	BaseExperience int    `json:"base_experience"`
+	Id             int            `json:"id"`
+	Name           string         `json:"name"`
+	BaseExperience int            `json:"base_experience"`
+	Height         int            `json:"height"`
+	Weight         int            `json:"weight"`
+	Stats          []pokemonStat  `json:"stats"`
+	Types          []pokemonTypes `json:"types"`
 }
 
 func (c *Client) FetchPokemon(endpoint string) (Pokemon, error) {

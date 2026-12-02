@@ -39,6 +39,11 @@ func main() {
 				description: "Throwing a Pokeball at pokemon",
 				callback:    commandCatch,
 			},
+			"inspect": {
+				name:        "inspect",
+				description: "Inspect pokemon",
+				callback:    commandInspect,
+			},
 		},
 		client:            *pokeapi.NewClient(time.Minute * 5),
 		nextLocationAreas: "https://pokeapi.co/api/v2/location-area/?offset=0&limit=20",
